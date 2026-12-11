@@ -340,14 +340,25 @@ if [[ "$APPLY_TWEAKS" == true ]]; then
   done
   run_root systemctl daemon-reload >/dev/null 2>&1 || true
 
-  # `mce=off` suppresses the machine-check device and logs an error at boot.
-  # Drop it from the UKI command line and rebuild. Undo: add it back to
-  # /etc/kernel/cmdline and run `sudo mkinitcpio -P`.
-  if [[ -f /etc/kernel/cmdline ]] && command -v mkinitcpio >/dev/null 2>&1 \
-     && grep -qw 'mce=off' /etc/kernel/cmdline; then
-    run_root sed -i 's/[[:space:]]*mce=off//' /etc/kernel/cmdline
-    run_root mkinitcpio -P >/dev/null 2>&1 \
-      || warn "mkinitcpio failed; rebuild the UKI manually"
+  # `mce=off` disables the machine-check device entirely and logs an error at
+  # boot. Replace it with `mce=nobootlog`, which still reports real runtime
+  # errors but skips the stale records this Dell's firmware writes into the MCA
+  # banks during POST (TSC 0 / microcode 0). Undo: edit /etc/kernel/cmdline and
+  # run `sudo mkinitcpio -P`.
+  if [[ -f /etc/kernel/cmdline ]] && command -v mkinitcpio >/dev/null 2>&1; then
+    changed=false
+    if grep -qw 'mce=off' /etc/kernel/cmdline; then
+      run_root sed -i 's/[[:space:]]*mce=off//' /etc/kernel/cmdline
+      changed=true
+    fi
+    if ! grep -qw 'mce=nobootlog' /etc/kernel/cmdline; then
+      run_root sed -i 's/[[:space:]]*$/ mce=nobootlog/' /etc/kernel/cmdline
+      changed=true
+    fi
+    if [[ "$changed" == true ]]; then
+      run_root mkinitcpio -P >/dev/null 2>&1 \
+        || warn "mkinitcpio failed; rebuild the UKI manually"
+    fi
   fi
 fi
 
