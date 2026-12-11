@@ -22,3 +22,6 @@ zsh/.oh-my-zsh/
 
 # Local guides/docs are not part of the dotfiles repo.
 config/hyprland-shortcuts.md
+
+# Local editor/backup files.
+*.bak

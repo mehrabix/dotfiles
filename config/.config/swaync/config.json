@@ -4,7 +4,7 @@
   "layer": "overlay",
   "control-center-layer": "top",
   "layer-shell": true,
-  "cssPriority": "application",
+  "cssPriority": "user",
   "control-center-margin-top": 56,
   "control-center-margin-bottom": 16,
   "control-center-margin-right": 16,

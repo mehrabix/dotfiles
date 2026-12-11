@@ -175,6 +175,16 @@ hl.config({
 })
 
 -- ─────────────────────────────────────────────────────────────────────────────
+--  TRACKPAD GESTURES
+-- ─────────────────────────────────────────────────────────────────────────────
+-- 3-finger horizontal swipe  -> slide between workspaces
+-- 4-finger swipe up          -> fullscreen the focused window
+-- 4-finger swipe down        -> toggle the "magic" scratchpad
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 4, direction = "up",         action = "fullscreen" })
+hl.gesture({ fingers = 4, direction = "down",       action = "special", workspace_name = "magic" })
+
+-- ─────────────────────────────────────────────────────────────────────────────
 --  ANIMATION CURVES
 -- ─────────────────────────────────────────────────────────────────────────────
 hl.curve("ryoku",    { type = "bezier", points = { { 0.16, 1 },    { 0.30, 1 } } })
@@ -254,6 +264,12 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name  = "float-calculator",
+    match = { class = "^(gnome-calculator|org\\.gnome\\.Calculator)$" },
+    float = true, center = true,
+})
+
+hl.window_rule({
     name  = "kitty-opacity",
     match = { class = "^(kitty)$" },
     opacity = "0.97 0.93",
@@ -321,6 +337,12 @@ b(mainMod .. " + L",     hl.dsp.focus({ direction = "right" }), "Focus right")
 b(mainMod .. " + K",     hl.dsp.focus({ direction = "up" }),    "Focus up")
 b(mainMod .. " + J",     hl.dsp.focus({ direction = "down" }),  "Focus down")
 
+-- Monitors (dual-screen friendly)
+b(mainMod .. " + comma",          hl.dsp.focus({ monitor = "-" }),        "Focus previous monitor")
+b(mainMod .. " + period",         hl.dsp.focus({ monitor = "+" }),        "Focus next monitor")
+b(mainMod .. " + SHIFT + comma",  hl.dsp.window.move({ monitor = "-" }),  "Send window to previous monitor")
+b(mainMod .. " + SHIFT + period", hl.dsp.window.move({ monitor = "+" }),  "Send window to next monitor")
+
 -- Move windows
 b(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }),  "Move window left")
 b(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }), "Move window right")
@@ -363,10 +385,12 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, descr
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window" })
 
 -- Shell / system
+b(mainMod .. " + slash",      hl.dsp.exec_cmd(scripts .. "/keybinds.sh"),   "Keybind cheatsheet")
 b(mainMod .. " + V",          hl.dsp.exec_cmd(scripts .. "/clipboard.sh"),  "Clipboard history")
 b(mainMod .. " + N",          hl.dsp.exec_cmd("swaync-client -t -sw"),      "Notification center")
 b(mainMod .. " + SHIFT + N",  hl.dsp.exec_cmd("swaync-client -d -sw"),      "Toggle Do Not Disturb")
 b(mainMod .. " + SHIFT + L",  hl.dsp.exec_cmd("loginctl lock-session"),     "Lock screen")
+b(mainMod .. " + ALT + N",    hl.dsp.exec_cmd(scripts .. "/nightlight.sh"), "Night light")
 b(mainMod .. " + Escape",     hl.dsp.exec_cmd(scripts .. "/powermenu.sh"),  "Power menu")
 b(mainMod .. " + SHIFT + E",  hl.dsp.exit(),                                "Exit Hyprland")
 b(mainMod .. " + SHIFT + R",  hl.dsp.reload_config(),                       "Reload Hyprland config")

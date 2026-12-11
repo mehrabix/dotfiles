@@ -49,11 +49,12 @@ window#waybar:hover {
 /* Launcher */
 #custom-launcher {
     color: #f2c879;
-    font-size: 17px;
-    min-width: 30px;
+    font-size: 15px;
+    min-width: 26px;
     min-height: 30px;
-    padding: 0;
-    margin: 5px 3px;
+    /* right padding nudges the glyph left by 2px so it sits dead-centre */
+    padding: 0 4px 0 0;
+    margin: 5px 3px 5px 10px;
     border-radius: 999px;
     background: linear-gradient(135deg, rgba(242, 200, 121, 0.16), rgba(224, 112, 95, 0.10));
     border: 1px solid rgba(242, 200, 121, 0.22);
@@ -248,11 +249,12 @@ window#waybar:hover {
 /* Power */
 #custom-power {
     color: #e0705f;
-    font-size: 16px;
-    min-width: 30px;
+    font-size: 15px;
+    min-width: 26px;
     min-height: 30px;
-    padding: 0;
-    margin: 5px 3px;
+    /* right padding nudges the glyph left by 2px so it sits dead-centre */
+    padding: 0 4px 0 0;
+    margin: 5px 10px 5px 3px;
     border-radius: 999px;
     background: rgba(224, 112, 95, 0.10);
     border: 1px solid rgba(224, 112, 95, 0.18);

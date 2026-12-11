@@ -1,7 +1,15 @@
-/* SWAYNC · Midnight Glass */
+/* SWAYNC · Midnight Glass
+ *
+ * Notes:
+ *  - cssPriority is set to "user" in config.json so these rules beat the
+ *    distro theme in /etc/xdg/swaync/style.css.
+ *  - The card background must stay semi-opaque (alpha > the Hyprland
+ *    layer-rule ignore_alpha, currently 0.05) or Hyprland skips the blur.
+ */
 
 @define-color bg      rgba(10, 14, 20, 0.72);
-@define-color surface rgba(255, 255, 255, 0.045);
+@define-color bg_hi   rgba(18, 24, 34, 0.78);
+@define-color surface rgba(255, 255, 255, 0.05);
 @define-color border  rgba(242, 200, 121, 0.18);
 @define-color accent  #f2c879;
 @define-color accent2 #e0705f;
@@ -14,6 +22,13 @@
     font-size: 13px;
 }
 
+/* The layer-shell window itself stays transparent; the cards provide glass. */
+notificationwindow,
+blankwindow {
+    background: transparent;
+}
+
+/* ── Control center ─────────────────────────────────────────────────────── */
 .control-center {
     background: @bg;
     border: 1px solid @border;
@@ -31,52 +46,73 @@
     font-size: 13px;
 }
 
-/* Notification cards */
+/* ── Notification popups ───────────────────────────────────────────────── */
 .notification-row {
     padding: 4px 0;
 }
 
-.notification {
-    background: @surface;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+/* Inset the card from the layer-shell edges so it never touches the screen.
+ * The popup layer sits flush with the monitor edge, so this padding is what
+ * keeps the rounded card (and its close button/text) off the screen border. */
+.notification-row .notification-background {
+    padding: 6px 16px;
+}
+
+.notification-row .notification-background .notification {
+    background: @bg;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
-    padding: 10px;
+    padding: 0;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     transition: background 180ms ease, border-color 180ms ease;
 }
 
-.notification:hover {
-    background: rgba(255, 255, 255, 0.07);
+.notification-row .notification-background .notification:hover {
+    background: @bg_hi;
     border-color: rgba(242, 200, 121, 0.22);
 }
 
-.notification-content {
-    padding: 4px;
-}
-
-.notification-default-action {
+.notification-row .notification-background .notification .notification-default-action {
     background: transparent;
-    border-radius: 14px;
-    padding: 4px;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin: 0;
 }
 
-.notification-default-action:hover {
+.notification-row .notification-background .notification .notification-default-action:hover {
     background: rgba(255, 255, 255, 0.04);
 }
 
-.summary {
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+    background: transparent;
+    padding: 0;
+}
+
+/* Keep text away from the rounded card edge. */
+.notification-row .notification-background .notification .notification-content .text-box label {
+    margin-right: 6px;
+}
+
+.notification-row .notification-background .notification .notification-content .text-box .summary {
     color: @text;
     font-weight: 700;
     font-size: 13px;
 }
 
-.body {
+.notification-row .notification-background .notification .notification-content .text-box .body {
     color: @muted;
     font-size: 12px;
 }
 
-.time {
+.notification-row .notification-background .notification .notification-content .text-box .time {
     color: rgba(139, 152, 168, 0.7);
     font-size: 11px;
+    margin-right: 22px;
 }
 
 .notification-icon {
@@ -109,19 +145,19 @@
     background: rgba(242, 200, 121, 0.20);
 }
 
-.critical {
+.notification-row .notification-background .notification.critical {
     border-color: rgba(224, 112, 95, 0.55);
 }
 
-.critical .summary {
+.notification-row .notification-background .notification.critical .summary {
     color: #ff9a8b;
 }
 
-.low {
+.notification-row .notification-background .notification.low {
     opacity: 0.85;
 }
 
-/* Widgets */
+/* ── Widgets ───────────────────────────────────────────────────────────── */
 .widget-title {
     color: @text;
     font-size: 16px;
