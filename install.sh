@@ -319,6 +319,36 @@ if [[ "$APPLY_TWEAKS" == true ]]; then
     printf 'Defaults !pwfeedback\n' | run_root tee /etc/sudoers.d/0pwfeedback >/dev/null
     run_root chmod 0440 /etc/sudoers.d/0pwfeedback
   fi
+
+  # Hibernate on this Dell: the firmware relocates an ACPI NVS block after a
+  # power-off, so Linux refuses to resume the image ("Hibernate inconsistent
+  # memory map detected!"). Rebooting instead of powering off keeps the E820
+  # map stable. Undo: remove /etc/systemd/sleep.conf.d/90-hibernate-mode.conf
+  if [[ -d /etc/systemd ]]; then
+    run_root install -d /etc/systemd/sleep.conf.d
+    printf '[Sleep]\nHibernateMode=reboot\n' \
+      | run_root tee /etc/systemd/sleep.conf.d/90-hibernate-mode.conf >/dev/null
+  fi
+
+  # nvidia-utils ships a drop-in that turns off freezing of user sessions on
+  # every machine (even without an NVIDIA GPU — hyprland depends on it). Restore
+  # the recommended behaviour. Undo: remove the 20-* drop-ins.
+  for svc in systemd-suspend systemd-hibernate systemd-hybrid-sleep systemd-suspend-then-hibernate; do
+    run_root install -d "/etc/systemd/system/${svc}.service.d"
+    printf '[Service]\nEnvironment=SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=true\n' \
+      | run_root tee "/etc/systemd/system/${svc}.service.d/20-freeze-user-sessions.conf" >/dev/null
+  done
+  run_root systemctl daemon-reload >/dev/null 2>&1 || true
+
+  # `mce=off` suppresses the machine-check device and logs an error at boot.
+  # Drop it from the UKI command line and rebuild. Undo: add it back to
+  # /etc/kernel/cmdline and run `sudo mkinitcpio -P`.
+  if [[ -f /etc/kernel/cmdline ]] && command -v mkinitcpio >/dev/null 2>&1 \
+     && grep -qw 'mce=off' /etc/kernel/cmdline; then
+    run_root sed -i 's/[[:space:]]*mce=off//' /etc/kernel/cmdline
+    run_root mkinitcpio -P >/dev/null 2>&1 \
+      || warn "mkinitcpio failed; rebuild the UKI manually"
+  fi
 fi
 
 info "Done. Open a new shell to pick everything up."
