@@ -340,6 +340,17 @@ if [[ "$APPLY_TWEAKS" == true ]]; then
   done
   run_root systemctl daemon-reload >/dev/null 2>&1 || true
 
+  # The Dell I2C HID touchpad can fire a wakeup mid-snapshot and cancel
+  # suspend/hibernate. Disable its wakeup capability. TEST avoids udev errors
+  # on transient change events where power/wakeup is not present yet.
+  if [[ -d /etc/udev/rules.d ]]; then
+    printf '%s\n' \
+      '# Prevent the Dell I2C HID touchpad from aborting suspend/hibernation.' \
+      'ACTION=="add|change", SUBSYSTEM=="i2c", ATTR{name}=="DELL0767:00", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"' \
+      | run_root tee /etc/udev/rules.d/90-touchpad-no-wakeup.rules >/dev/null
+    run_root udevadm control --reload >/dev/null 2>&1 || true
+  fi
+
   # `mce=off` disables the machine-check device entirely and logs an error at
   # boot. Replace it with `mce=nobootlog`, which still reports real runtime
   # errors but skips the stale records this Dell's firmware writes into the MCA
