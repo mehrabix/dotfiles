@@ -388,6 +388,7 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, descr
 b(mainMod .. " + slash",      hl.dsp.exec_cmd(scripts .. "/keybinds.sh"),   "Keybind cheatsheet")
 b(mainMod .. " + V",          hl.dsp.exec_cmd(scripts .. "/clipboard.sh"),  "Clipboard history")
 b(mainMod .. " + W",          hl.dsp.exec_cmd(scripts .. "/wallpaper.sh"),  "Change wallpaper")
+b(mainMod .. " + SHIFT + W",  hl.dsp.exec_cmd(scripts .. "/wallpaper.sh --random"), "Random wallpaper from group")
 b(mainMod .. " + N",          hl.dsp.exec_cmd("swaync-client -t -sw"),      "Notification center")
 b(mainMod .. " + SHIFT + N",  hl.dsp.exec_cmd("swaync-client -d -sw"),      "Toggle Do Not Disturb")
 b(mainMod .. " + SHIFT + L",  hl.dsp.exec_cmd("loginctl lock-session"),     "Lock screen")

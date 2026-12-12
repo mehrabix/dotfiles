@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Set the Hyprland wallpaper (hyprpaper) from a chosen image.
+# Set the Hyprland wallpaper (hyprpaper) from a chosen image or a group.
 #
 # Usage:
-#   wallpaper.sh [image]
-# With no argument it opens a GTK file chooser in ~/Pictures/Wallpapers.
+#   wallpaper.sh [image]        set a specific image
+#   wallpaper.sh                open a picker in ~/Pictures/Wallpapers
+#   wallpaper.sh --random [dir] pick a random image from a group
+#                               (default: ~/Pictures/Wallpapers/Ryoko)
 #
 # The image is copied to a stable path (~/.config/background) so hyprpaper,
 # hyprlock and the dotfiles all keep pointing at the same file. hyprpaper
@@ -14,24 +16,64 @@
 set -euo pipefail
 
 bg="$HOME/.config/background"
-default_dir="$HOME/Pictures/Wallpapers"
-[[ -d "$default_dir" ]] || default_dir="$HOME/Pictures"
+pick_dir="$HOME/Pictures/Wallpapers"
+group_dir="$HOME/Pictures/Wallpapers/Ryoko"
 
-if [[ $# -ge 1 ]]; then
-    img="$1"
-else
-    img="$(zenity --file-selection --title="Choose wallpaper" \
-        --filename="$default_dir/" \
-        --file-filter='Images | *.png *.jpg *.jpeg *.webp *.bmp *.gif' 2>/dev/null)" || exit 0
-fi
+img=""
+case "${1:-}" in
+    --random)
+        dir="${2:-$group_dir}"
+        mapfile -t files < <(
+            find "$dir" -maxdepth 1 -type f \
+                \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
+                   -o -iname '*.webp' -o -iname '*.bmp' -o -iname '*.gif' \) \
+                2>/dev/null
+        )
+        if [[ ${#files[@]} -eq 0 ]]; then
+            notify-send -a Wallpaper "Wallpaper" "No images in $dir"
+            exit 1
+        fi
+        img="${files[RANDOM % ${#files[@]}]}"
+        ;;
+    --random=*)
+        dir="${1#*=}"
+        mapfile -t files < <(
+            find "$dir" -maxdepth 1 -type f \
+                \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \
+                   -o -iname '*.webp' -o -iname '*.bmp' -o -iname '*.gif' \) \
+                2>/dev/null
+        )
+        if [[ ${#files[@]} -eq 0 ]]; then
+            notify-send -a Wallpaper "Wallpaper" "No images in $dir"
+            exit 1
+        fi
+        img="${files[RANDOM % ${#files[@]}]}"
+        ;;
+    --help|-h)
+        sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+        exit 0
+        ;;
+    "")
+        img="$(zenity --file-selection --title="Choose wallpaper" \
+            --filename="$pick_dir/" \
+            --file-filter='Images | *.png *.jpg *.jpeg *.webp *.bmp *.gif' 2>/dev/null)" || exit 0
+        ;;
+    *)
+        img="$1"
+        ;;
+esac
 
-[[ -f "$img" ]] || { notify-send -a Wallpaper "Wallpaper" "File not found: $img"; exit 1; }
+[[ -n "$img" && -f "$img" ]] || { notify-send -a Wallpaper "Wallpaper" "File not found: $img"; exit 1; }
 
 if [[ "$(readlink -f -- "$img")" != "$(readlink -f -- "$bg")" ]]; then
     cp -f -- "$img" "$bg"
 fi
 
 apply_wallpaper() {
+    # Only touch Hyprland/hyprpaper when a Hyprland session is actually running
+    # (this script can also be triggered from GNOME via the dconf watcher/portal).
+    hyprctl version >/dev/null 2>&1 || return 0
+
     # Try the IPC first (works on older hyprpaper); ignore failure.
     hyprctl hyprpaper wallpaper ",$bg" >/dev/null 2>&1 || true
 
@@ -49,7 +91,7 @@ apply_wallpaper() {
 
 apply_wallpaper
 
-# Keep GNOME's setting in sync for the GNOME session, when dconf is available.
+# Keep GNOME's setting in sync for the GNOME session / dconf watcher.
 if command -v dconf >/dev/null 2>&1; then
     dconf write /org/gnome/desktop/background/picture-uri "'file://$bg'" 2>/dev/null || true
     dconf write /org/gnome/desktop/background/picture-uri-dark "'file://$bg'" 2>/dev/null || true

@@ -1,0 +1,13 @@
+[Unit]
+Description=Mirror GNOME background setting to Hyprland (hyprpaper)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/hypr/scripts/wallpaper-watch.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

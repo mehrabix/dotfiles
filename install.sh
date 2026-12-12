@@ -373,4 +373,48 @@ if [[ "$APPLY_TWEAKS" == true ]]; then
   fi
 fi
 
+# --- 9. Wallpaper portal + GNOME mirror -------------------------------------
+# Nautilus' "Set as Background" calls org.freedesktop.portal.Wallpaper. Neither
+# xdg-desktop-portal-gtk nor -hyprland implements it, so the call fails before
+# it ever reaches hyprpaper. Install the tiny backend from ~/.config/hypr,
+# register the portal, and enable the dconf watcher that mirrors GNOME Settings
+# changes into Hyprland. Everything is guarded so non-Hyprland machines are
+# untouched.
+if command -v xdg-desktop-portal >/dev/null 2>&1 \
+   && [[ -d /usr/share/xdg-desktop-portal/portals ]]; then
+  portal_script="$HOME/.config/hypr/scripts/wallpaper-portal.py"
+  if [[ -f "$portal_script" ]]; then
+    chmod +x "$HOME/.config/hypr/scripts/"*.sh "$portal_script" 2>/dev/null || true
+
+    info "Registering the wallpaper portal backend..."
+    run_root install -d /usr/share/xdg-desktop-portal/portals /usr/share/dbus-1/services
+    printf '%s\n' \
+      '[portal]' \
+      'DBusName=org.freedesktop.impl.portal.Wallpaper' \
+      'DBusPath=/org/freedesktop/portal/desktop' \
+      'Interfaces=org.freedesktop.impl.portal.Wallpaper' \
+      'UseIn=Hyprland;wlroots;' \
+      | run_root tee /usr/share/xdg-desktop-portal/portals/wallpaper.portal >/dev/null
+    printf '%s\n' \
+      '[D-BUS Service]' \
+      'Name=org.freedesktop.impl.portal.Wallpaper' \
+      "Exec=$portal_script" \
+      | run_root tee /usr/share/dbus-1/services/org.freedesktop.impl.portal.Wallpaper.service >/dev/null
+
+    if command -v dbus-send >/dev/null 2>&1; then
+      dbus-send --session --type=method_call --dest=org.freedesktop.DBus \
+        / org.freedesktop.DBus.ReloadConfig >/dev/null 2>&1 || true
+    fi
+    systemctl --user daemon-reload >/dev/null 2>&1 || true
+    systemctl --user restart xdg-desktop-portal.service >/dev/null 2>&1 || true
+  fi
+fi
+
+if [[ -f "$HOME/.config/systemd/user/wallpaper-watch.service" ]]; then
+  info "Enabling the GNOME -> Hyprland wallpaper watcher..."
+  systemctl --user daemon-reload >/dev/null 2>&1 || true
+  systemctl --user enable --now wallpaper-watch.service >/dev/null 2>&1 \
+    || warn "Could not enable wallpaper-watch.service; start it after logging in."
+fi
+
 info "Done. Open a new shell to pick everything up."

@@ -51,6 +51,7 @@ PATHS=(
   .config/starship/layouts
   .config/swaync
   .config/systemd/user/voxtype.service
+  .config/systemd/user/wallpaper-watch.service
   .config/user-dirs.dirs
   .config/user-dirs.locale
   .config/vesktop/settings/settings.json
@@ -58,6 +59,7 @@ PATHS=(
   .config/waybar
   .config/wireplumber/wireplumber.conf.d/51-bluetooth-codecs.conf
   .config/wofi
+  .config/xdg-desktop-portal
   .config/yazi
   .config/zathura
 )

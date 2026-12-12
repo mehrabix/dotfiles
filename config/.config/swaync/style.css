@@ -33,7 +33,6 @@ blankwindow {
     background: @bg;
     border: 1px solid @border;
     border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     padding: 14px;
 }
 
@@ -63,7 +62,6 @@ blankwindow {
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 0;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     transition: background 180ms ease, border-color 180ms ease;
 }
 
