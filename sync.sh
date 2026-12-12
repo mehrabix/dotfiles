@@ -70,12 +70,20 @@ PATHS=(
 info "Copying configuration into $DEST"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
+# Seed the stage with the current repo copy. A path that does not exist on
+# this machine (e.g. a unit for an app that is not installed here) is then
+# preserved instead of being silently deleted from the repo.
+if [[ -d "$DEST" ]]; then
+  cp -a "$DEST/." "$stage/"
+fi
 for path in "${PATHS[@]}"; do
   if [[ ! -e "$HOME/$path" && ! -L "$HOME/$path" ]]; then
     warn "$path does not exist here, skipping"
     continue
   fi
-  # -L: read through the Stow symlink instead of copying the link itself.
+  # Replace this path wholesale so files deleted live also leave the repo,
+  # then read through the Stow symlink instead of copying the link itself.
+  rm -rf "$stage/$path"
   mkdir -p "$stage/$(dirname "$path")"
   cp -aL "$HOME/$path" "$stage/$path"
   printf '    %s\n' "$path"

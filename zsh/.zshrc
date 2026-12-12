@@ -227,7 +227,13 @@ t() {
         echo "Already inside tmux."
     fi
 }
-export LOCALSTACK_AUTH_TOKEN="REDACTED"
+# API tokens and other machine-local secrets live outside the repo. Create the
+# file with mode 600; it is sourced only if present.
+#   ~/.zshrc.local:
+#     export LOCALSTACK_AUTH_TOKEN=...
+#     export KAVANA_API_KEY=...
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
 export AWS_ACCESS_KEY_ID=test
 export AWS_SECRET_ACCESS_KEY=test
 export AWS_DEFAULT_REGION=us-east-1
@@ -253,4 +259,3 @@ if [[ -o interactive ]] &&
     exec tmux new-session -A -s main -c "$PWD"
 fi
 
-export KAVANA_API_KEY="REDACTED"
