@@ -321,12 +321,14 @@ if [[ "$APPLY_TWEAKS" == true ]]; then
   fi
 
   # Hibernate on this Dell: the firmware relocates an ACPI NVS block after a
-  # power-off, so Linux refuses to resume the image ("Hibernate inconsistent
-  # memory map detected!"). Rebooting instead of powering off keeps the E820
-  # map stable. Undo: remove /etc/systemd/sleep.conf.d/90-hibernate-mode.conf
+  # kernel-driven power-off (S5), so on the next boot Linux refuses the image
+  # with "Hibernate inconsistent memory map detected!" and cold-boots. Use the
+  # firmware's native S4 path instead of S5; if that also cold-boots, fall back
+  # to HibernateMode=reboot (keeps the map stable but powers straight back on).
+  # Undo: remove /etc/systemd/sleep.conf.d/90-hibernate-mode.conf
   if [[ -d /etc/systemd ]]; then
     run_root install -d /etc/systemd/sleep.conf.d
-    printf '[Sleep]\nHibernateMode=reboot\n' \
+    printf '[Sleep]\nHibernateMode=platform\n' \
       | run_root tee /etc/systemd/sleep.conf.d/90-hibernate-mode.conf >/dev/null
   fi
 
