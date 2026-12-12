@@ -43,9 +43,7 @@ apply_wallpaper() {
             sleep 0.05
         done
         setsid hyprpaper >/dev/null 2>&1 </dev/null &
-        # Give it a moment to draw, then nudge Hyprland to repaint.
         sleep 0.6
-        hyprctl dispatch force_render >/dev/null 2>&1 || true
     fi
 }
 
