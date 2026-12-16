@@ -1,26 +1,40 @@
 /* ─────────────────────────────────────────────────────────────
-   WAYBAR · Midnight Glass
+   WAYBAR · Midnight Glass 2.0
    Palette: ink #0b0f14 · amber #f2c879 · rose #e0705f · teal #7fd1c8
    ───────────────────────────────────────────────────────────── */
+
+@define-color ink        #0b0f14;
+@define-color bg         rgba(10, 14, 20, 0.68);
+@define-color bg_hi      rgba(15, 22, 33, 0.86);
+@define-color surface    rgba(255, 255, 255, 0.055);
+@define-color surface_hi rgba(255, 255, 255, 0.09);
+@define-color border     rgba(242, 200, 121, 0.16);
+@define-color border_hi  rgba(242, 200, 121, 0.30);
+@define-color accent     #f2c879;
+@define-color accent2    #e0705f;
+@define-color teal       #7fd1c8;
+@define-color text       #e6edf3;
+@define-color muted      #8b98a8;
 
 * {
     font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Noto Sans", monospace;
     font-size: 13px;
     min-height: 0;
+    border: none;
 }
 
 window#waybar {
-    background: rgba(10, 14, 20, 0.58);
-    color: #e6edf3;
-    border: 1px solid rgba(242, 200, 121, 0.18);
-    border-radius: 0;
-    padding: 0 8px;
-    transition: background 300ms ease, border-color 300ms ease;
+    background: @bg;
+    color: @text;
+    border: 1px solid @border;
+    border-radius: 18px;
+    padding: 0 10px;
+    transition: background 250ms ease, border-color 250ms ease;
 }
 
 window#waybar:hover {
-    background: rgba(12, 17, 24, 0.72);
-    border-color: rgba(242, 200, 121, 0.28);
+    background: @bg_hi;
+    border-color: @border_hi;
 }
 
 #custom-launcher,
@@ -39,70 +53,73 @@ window#waybar:hover {
 #tray,
 #custom-power {
     background: transparent;
-    border-radius: 0;
-    padding: 0 10px;
-    margin: 5px 2px;
-    transition: background 220ms ease, color 220ms ease;
+    border-radius: 12px;
+    padding: 0 11px;
+    margin: 6px 3px;
+    transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 /* Launcher */
 #custom-launcher {
-    color: #f2c879;
-    font-size: 15px;
-    min-width: 26px;
+    color: @accent;
+    font-size: 16px;
+    min-width: 30px;
     min-height: 30px;
-    /* right padding nudges the glyph left by 2px so it sits dead-centre */
     padding: 0 4px 0 0;
-    margin: 5px 3px 5px 10px;
-    border-radius: 0;
-    background: linear-gradient(135deg, rgba(242, 200, 121, 0.16), rgba(224, 112, 95, 0.10));
-    border: 1px solid rgba(242, 200, 121, 0.22);
+    margin: 5px 3px 5px 8px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(242, 200, 121, 0.18), rgba(224, 112, 95, 0.12));
+    border: 1px solid rgba(242, 200, 121, 0.24);
 }
 
 #custom-launcher:hover {
-    background: linear-gradient(135deg, rgba(242, 200, 121, 0.28), rgba(224, 112, 95, 0.18));
+    background: linear-gradient(135deg, rgba(242, 200, 121, 0.30), rgba(224, 112, 95, 0.20));
+    border-color: rgba(242, 200, 121, 0.40);
 }
 
 /* Workspaces */
 #workspaces {
-    background: rgba(255, 255, 255, 0.035);
-    border-radius: 0;
+    background: @surface;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
     padding: 3px 6px;
+    margin: 5px 3px;
 }
 
 #workspaces button {
-    min-width: 26px;
-    padding: 0 8px;
+    min-width: 28px;
+    padding: 0 9px;
     margin: 2px;
     border: none;
-    border-radius: 0;
-    color: #8b98a8;
+    border-radius: 9px;
+    color: @muted;
     background: transparent;
-    transition: all 220ms ease;
+    transition: all 200ms ease;
 }
 
 #workspaces button:hover {
-    background: rgba(242, 200, 121, 0.12);
-    color: #f2c879;
+    background: @surface_hi;
+    color: @accent;
 }
 
 #workspaces button.active {
-    min-width: 34px;
-    color: #0b0f14;
-    background: linear-gradient(135deg, #f2c879, #e0705f);
-    box-shadow: 0 0 14px rgba(242, 200, 121, 0.35);
+    min-width: 36px;
+    color: @ink;
+    font-weight: 700;
+    background: linear-gradient(135deg, @accent, @accent2);
+    box-shadow: 0 0 12px rgba(242, 200, 121, 0.32);
 }
 
 #workspaces button.urgent {
     background: rgba(224, 112, 95, 0.85);
-    color: #0b0f14;
+    color: @ink;
 }
 
 /* Window title */
 #window {
-    color: #aeb9c7;
+    color: @muted;
     font-size: 12px;
-    padding: 0 14px;
+    padding: 0 10px;
 }
 
 #window.empty {
@@ -111,51 +128,57 @@ window#waybar:hover {
 
 /* Media */
 #mpris {
-    color: #7fd1c8;
+    color: @teal;
     background: rgba(127, 209, 200, 0.08);
-    border: 1px solid rgba(127, 209, 200, 0.14);
+    border: 1px solid rgba(127, 209, 200, 0.16);
+    border-radius: 12px;
     padding: 0 14px;
+    margin: 5px 3px;
 }
 
 #mpris.paused {
-    color: #8b98a8;
+    color: @muted;
 }
 
 /* System */
 #cpu,
 #memory {
-    color: #aeb9c7;
+    color: @muted;
     font-size: 12px;
 }
 
 #cpu:hover,
-#memory:hover {
-    color: #f2c879;
-    background: rgba(242, 200, 121, 0.08);
+#memory:hover,
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover {
+    color: @text;
+    background: @surface;
 }
 
 #pulseaudio {
-    color: #aeb9c7;
+    color: @muted;
 }
 
 #pulseaudio.muted {
-    color: #e0705f;
+    color: @accent2;
 }
 
 #pulseaudio.bluetooth {
-    color: #7fd1c8;
+    color: @teal;
 }
 
 #network {
-    color: #aeb9c7;
+    color: @muted;
 }
 
 #network.disconnected {
-    color: #e0705f;
+    color: @accent2;
 }
 
 #bluetooth {
-    color: #aeb9c7;
+    color: @muted;
 }
 
 #bluetooth.disabled,
@@ -164,77 +187,95 @@ window#waybar:hover {
 }
 
 #bluetooth.connected {
-    color: #7fd1c8;
+    color: @teal;
 }
 
 #battery {
-    color: #aeb9c7;
+    color: @muted;
 }
 
 #battery.charging {
-    color: #7fd1c8;
+    color: @teal;
 }
 
 #battery.warning:not(.charging) {
-    color: #f2c879;
+    color: @accent;
 }
 
 #battery.critical:not(.charging) {
-    color: #e0705f;
+    color: @accent2;
 }
 
+/* Notifications */
 #custom-notifications {
-    color: #f2c879;
-    min-width: 30px;
+    color: @accent;
+    min-width: 32px;
     min-height: 30px;
     padding: 0;
     margin: 5px 3px;
-    border-radius: 0;
+    border-radius: 12px;
+    background: rgba(242, 200, 121, 0.10);
+    border: 1px solid rgba(242, 200, 121, 0.16);
 }
 
+#custom-notifications:hover {
+    background: rgba(242, 200, 121, 0.20);
+    border-color: rgba(242, 200, 121, 0.30);
+}
+
+/* Clock */
 #clock {
-    color: #e6edf3;
+    color: @text;
     font-weight: 600;
-    background: rgba(242, 200, 121, 0.08);
-    border: 1px solid rgba(242, 200, 121, 0.14);
+    background: @surface;
+    border: 1px solid @border;
+    border-radius: 12px;
     padding: 0 14px;
+    margin: 5px 3px;
 }
 
 #clock:hover {
-    background: rgba(242, 200, 121, 0.16);
-    color: #f2c879;
+    background: rgba(242, 200, 121, 0.14);
+    border-color: @border_hi;
+    color: @accent;
 }
 
 /* Keyboard layout (US / Persian) */
 #language {
-    color: #7fd1c8;
+    color: @teal;
     font-weight: 700;
     min-width: 34px;
     background: rgba(127, 209, 200, 0.08);
     border: 1px solid rgba(127, 209, 200, 0.16);
+    border-radius: 12px;
     padding: 0 12px;
+    margin: 5px 3px;
 }
 
 #language:hover {
     background: rgba(127, 209, 200, 0.18);
+    border-color: rgba(127, 209, 200, 0.30);
 }
 
 #language.us {
-    color: #8b98a8;
-    background: rgba(255, 255, 255, 0.04);
+    color: @muted;
+    background: @surface;
     border-color: rgba(255, 255, 255, 0.08);
 }
 
 #language.ir {
-    color: #f2c879;
+    color: @accent;
     background: rgba(242, 200, 121, 0.12);
     border-color: rgba(242, 200, 121, 0.24);
 }
 
 /* Tray */
 #tray {
-    background: rgba(255, 255, 255, 0.03);
-    padding: 0 8px;
+    background: @surface;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 0 10px;
+    margin: 5px 3px;
 }
 
 #tray > .passive {
@@ -247,31 +288,31 @@ window#waybar:hover {
 
 /* Power */
 #custom-power {
-    color: #e0705f;
-    font-size: 15px;
-    min-width: 26px;
+    color: @accent2;
+    font-size: 16px;
+    min-width: 30px;
     min-height: 30px;
-    /* right padding nudges the glyph left by 2px so it sits dead-centre */
     padding: 0 4px 0 0;
-    margin: 5px 10px 5px 3px;
-    border-radius: 0;
+    margin: 5px 8px 5px 3px;
+    border-radius: 12px;
     background: rgba(224, 112, 95, 0.10);
-    border: 1px solid rgba(224, 112, 95, 0.18);
+    border: 1px solid rgba(224, 112, 95, 0.20);
 }
 
 #custom-power:hover {
-    background: rgba(224, 112, 95, 0.22);
+    background: rgba(224, 112, 95, 0.24);
+    border-color: rgba(224, 112, 95, 0.40);
     color: #ff9a8b;
 }
 
 /* Tooltips */
 tooltip {
-    background: rgba(10, 14, 20, 0.94);
-    border: 1px solid rgba(242, 200, 121, 0.25);
-    border-radius: 0;
+    background: rgba(10, 14, 20, 0.96);
+    border: 1px solid @border_hi;
+    border-radius: 14px;
 }
 
 tooltip label {
-    color: #e6edf3;
+    color: @text;
     padding: 6px;
 }

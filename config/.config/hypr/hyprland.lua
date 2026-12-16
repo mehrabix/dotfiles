@@ -11,6 +11,14 @@ local browser     = "firefox"
 local editor      = "code"
 local launcher    = "wofi --show drun"
 local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
+local hyprbars    = os.getenv("HOME") .. "/.local/share/hyprland/plugins/hyprbars.so"
+
+-- Title bars with window buttons (built from hyprland-plugins v0.57.0).
+-- Must be declared on EVERY config reload. Hyprland reconciles this list
+-- against loaded config plugins after parsing; guarding it with an `if`
+-- makes the list alternate between empty and present, which triggers an
+-- endless unload/reload recursion and crashes the compositor.
+hl.plugin.load(hyprbars)
 
 -- ─────────────────────────────────────────────────────────────────────────────
 --  MONITORS
@@ -60,13 +68,13 @@ end)
 -- ─────────────────────────────────────────────────────────────────────────────
 hl.config({
     general = {
-        gaps_in     = 0,
-        gaps_out    = 0,
+        gaps_in     = 6,
+        gaps_out    = 14,
         border_size = 2,
 
         col = {
-            active_border   = { colors = { "rgba(f2c879ee)", "rgba(e0705fee)" }, angle = 45 },
-            inactive_border = "rgba(8b98a82e)",
+            active_border   = { colors = { "rgba(f2c879ff)", "rgba(e0705fff)" }, angle = 45 },
+            inactive_border = "rgba(8b98a844)",
         },
 
         resize_on_border = true,
@@ -75,35 +83,36 @@ hl.config({
     },
 
     decoration = {
-        rounding = 0,
+        rounding       = 14,
+        rounding_power = 2.0,
 
         active_opacity   = 1.0,
-        inactive_opacity = 0.96,
+        inactive_opacity = 0.97,
 
         dim_inactive = true,
-        dim_strength = 0.06,
+        dim_strength = 0.08,
 
         shadow = {
             enabled      = true,
-            range        = 28,
+            range        = 30,
             render_power = 3,
-            offset       = { 0, 8 },
+            offset       = { 0, 10 },
             color        = 0x66000000,
             color_inactive = 0x33000000,
         },
 
         blur = {
             enabled            = true,
-            size               = 8,
-            passes             = 3,
+            size               = 10,
+            passes             = 4,
             new_optimizations  = true,
             ignore_opacity     = true,
             xray               = false,
-            noise              = 0.018,
-            contrast           = 0.95,
-            brightness         = 0.92,
-            vibrancy           = 0.35,
-            vibrancy_darkness  = 0.20,
+            noise              = 0.02,
+            contrast           = 1.0,
+            brightness         = 1.0,
+            vibrancy           = 0.40,
+            vibrancy_darkness  = 0.25,
             popups             = true,
             popups_ignorealpha = 0.2,
             input_methods      = true,
@@ -169,7 +178,49 @@ hl.config({
     layers = {
         allow_new_top_layers_over_existing_fullscreen = true,
     },
+
 })
+
+-- Hyprbars settings + buttons. On the very first parse this runs only after
+-- the plugin has been loaded by Hyprland's post-reload reconciliation; every
+-- later reload has hl.plugin.hyprbars available immediately. The plugin
+-- clears its buttons before each reload and expects config to re-add them.
+if hl.plugin and hl.plugin.hyprbars then
+    hl.config({
+        plugin = {
+            hyprbars = {
+                enabled             = true,
+                bar_height          = 34,
+                bar_color           = "rgba(0b0f14d9)",
+                bar_title_enabled   = true,
+                bar_text_size       = 13,
+                bar_text_font       = "JetBrainsMono Nerd Font",
+                bar_text_align      = "left",
+                bar_blur            = true,
+                bar_padding         = 12,
+                bar_button_padding  = 8,
+                col = { text = "rgba(e6edf3ff)" },
+                on_double_click     = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+            },
+        },
+    })
+
+    -- Close is rendered rightmost.
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgba(e0705fff)",
+        fg_color = "rgba(0b0f14ff)",
+        size     = 18,
+        icon     = "✕",
+        action   = [[hyprctl dispatch 'hl.dsp.window.close()']],
+    })
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgba(f2c879ff)",
+        fg_color = "rgba(0b0f14ff)",
+        size     = 18,
+        icon     = "□",
+        action   = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+    })
+end
 
 -- ─────────────────────────────────────────────────────────────────────────────
 --  TRACKPAD GESTURES
