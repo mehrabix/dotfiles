@@ -27,7 +27,7 @@ window#waybar {
     background: @bg;
     color: @text;
     border: 1px solid @border;
-    border-radius: 18px;
+    border-radius: 0;
     padding: 0 10px;
     transition: background 250ms ease, border-color 250ms ease;
 }
@@ -53,7 +53,7 @@ window#waybar:hover {
 #tray,
 #custom-power {
     background: transparent;
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 11px;
     margin: 6px 3px;
     transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
@@ -67,7 +67,7 @@ window#waybar:hover {
     min-height: 30px;
     padding: 0 4px 0 0;
     margin: 5px 3px 5px 8px;
-    border-radius: 12px;
+    border-radius: 0;
     background: linear-gradient(135deg, rgba(242, 200, 121, 0.18), rgba(224, 112, 95, 0.12));
     border: 1px solid rgba(242, 200, 121, 0.24);
 }
@@ -81,7 +81,7 @@ window#waybar:hover {
 #workspaces {
     background: @surface;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
+    border-radius: 0;
     padding: 3px 6px;
     margin: 5px 3px;
 }
@@ -91,7 +91,7 @@ window#waybar:hover {
     padding: 0 9px;
     margin: 2px;
     border: none;
-    border-radius: 9px;
+    border-radius: 0;
     color: @muted;
     background: transparent;
     transition: all 200ms ease;
@@ -131,7 +131,7 @@ window#waybar:hover {
     color: @teal;
     background: rgba(127, 209, 200, 0.08);
     border: 1px solid rgba(127, 209, 200, 0.16);
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 14px;
     margin: 5px 3px;
 }
@@ -213,7 +213,7 @@ window#waybar:hover {
     min-height: 30px;
     padding: 0;
     margin: 5px 3px;
-    border-radius: 12px;
+    border-radius: 0;
     background: rgba(242, 200, 121, 0.10);
     border: 1px solid rgba(242, 200, 121, 0.16);
 }
@@ -229,7 +229,7 @@ window#waybar:hover {
     font-weight: 600;
     background: @surface;
     border: 1px solid @border;
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 14px;
     margin: 5px 3px;
 }
@@ -247,7 +247,7 @@ window#waybar:hover {
     min-width: 34px;
     background: rgba(127, 209, 200, 0.08);
     border: 1px solid rgba(127, 209, 200, 0.16);
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 12px;
     margin: 5px 3px;
 }
@@ -273,7 +273,7 @@ window#waybar:hover {
 #tray {
     background: @surface;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 10px;
     margin: 5px 3px;
 }
@@ -294,7 +294,7 @@ window#waybar:hover {
     min-height: 30px;
     padding: 0 4px 0 0;
     margin: 5px 8px 5px 3px;
-    border-radius: 12px;
+    border-radius: 0;
     background: rgba(224, 112, 95, 0.10);
     border: 1px solid rgba(224, 112, 95, 0.20);
 }
@@ -309,7 +309,7 @@ window#waybar:hover {
 tooltip {
     background: rgba(10, 14, 20, 0.96);
     border: 1px solid @border_hi;
-    border-radius: 14px;
+    border-radius: 0;
 }
 
 tooltip label {

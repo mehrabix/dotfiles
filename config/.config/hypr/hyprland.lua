@@ -13,11 +13,9 @@ local launcher    = "wofi --show drun"
 local scripts     = os.getenv("HOME") .. "/.config/hypr/scripts"
 local hyprbars    = os.getenv("HOME") .. "/.local/share/hyprland/plugins/hyprbars.so"
 
--- Title bars with window buttons (built from hyprland-plugins v0.57.0).
--- Must be declared on EVERY config reload. Hyprland reconciles this list
--- against loaded config plugins after parsing; guarding it with an `if`
--- makes the list alternate between empty and present, which triggers an
--- endless unload/reload recursion and crashes the compositor.
+-- Keep hyprbars declared on every reload so Hyprland never tries to unload it
+-- at runtime (runtime unload leaves stale event listeners). Bars are disabled
+-- in the config block below, so no titlebars are shown.
 hl.plugin.load(hyprbars)
 
 -- ─────────────────────────────────────────────────────────────────────────────
@@ -68,8 +66,8 @@ end)
 -- ─────────────────────────────────────────────────────────────────────────────
 hl.config({
     general = {
-        gaps_in     = 6,
-        gaps_out    = 14,
+        gaps_in     = 0,
+        gaps_out    = 0,
         border_size = 2,
 
         col = {
@@ -83,8 +81,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 14,
-        rounding_power = 2.0,
+        rounding = 0,
 
         active_opacity   = 1.0,
         inactive_opacity = 0.97,
@@ -181,44 +178,14 @@ hl.config({
 
 })
 
--- Hyprbars settings + buttons. On the very first parse this runs only after
--- the plugin has been loaded by Hyprland's post-reload reconciliation; every
--- later reload has hl.plugin.hyprbars available immediately. The plugin
--- clears its buttons before each reload and expects config to re-add them.
+-- Title bars are disabled.
 if hl.plugin and hl.plugin.hyprbars then
     hl.config({
         plugin = {
             hyprbars = {
-                enabled             = true,
-                bar_height          = 34,
-                bar_color           = "rgba(0b0f14d9)",
-                bar_title_enabled   = true,
-                bar_text_size       = 13,
-                bar_text_font       = "JetBrainsMono Nerd Font",
-                bar_text_align      = "left",
-                bar_blur            = true,
-                bar_padding         = 12,
-                bar_button_padding  = 8,
-                col = { text = "rgba(e6edf3ff)" },
-                on_double_click     = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+                enabled = false,
             },
         },
-    })
-
-    -- Close is rendered rightmost.
-    hl.plugin.hyprbars.add_button({
-        bg_color = "rgba(e0705fff)",
-        fg_color = "rgba(0b0f14ff)",
-        size     = 18,
-        icon     = "✕",
-        action   = [[hyprctl dispatch 'hl.dsp.window.close()']],
-    })
-    hl.plugin.hyprbars.add_button({
-        bg_color = "rgba(f2c879ff)",
-        fg_color = "rgba(0b0f14ff)",
-        size     = 18,
-        icon     = "□",
-        action   = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
     })
 end
 

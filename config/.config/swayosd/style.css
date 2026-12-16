@@ -1,5 +1,5 @@
 window#osd {
-  border-radius: 18px;
+  border-radius: 0;
   border: 1px solid rgba(242, 200, 121, 0.20);
   background: rgba(10, 14, 20, 0.88);
 }
@@ -21,7 +21,7 @@ window#osd image:disabled {
 window#osd progressbar,
 window#osd segmentedprogress {
   min-height: 6px;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.08);
   border: none;
 }
@@ -29,7 +29,7 @@ window#osd segmentedprogress {
 window#osd trough,
 window#osd segment {
   min-height: inherit;
-  border-radius: inherit;
+  border-radius: 0;
   border: none;
   background: rgba(255, 255, 255, 0.12);
 }
@@ -37,7 +37,7 @@ window#osd segment {
 window#osd progress,
 window#osd segment.active {
   min-height: inherit;
-  border-radius: inherit;
+  border-radius: 0;
   border: none;
   background: linear-gradient(90deg, #f2c879, #e0705f);
 }

@@ -32,7 +32,7 @@ blankwindow {
 .control-center {
     background: @bg;
     border: 1px solid @border;
-    border-radius: 22px;
+    border-radius: 0;
     padding: 16px;
 }
 
@@ -58,7 +58,7 @@ blankwindow {
 .notification-row .notification-background .notification {
     background: @bg;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
+    border-radius: 0;
     padding: 0;
     transition: background 180ms ease, border-color 180ms ease;
 }
@@ -70,7 +70,7 @@ blankwindow {
 
 .notification-row .notification-background .notification .notification-default-action {
     background: transparent;
-    border-radius: 18px;
+    border-radius: 0;
     padding: 12px 14px;
     margin: 0;
     transition: background 160ms ease;
@@ -118,7 +118,7 @@ blankwindow {
 .close-button {
     background: rgba(224, 112, 95, 0.14);
     color: @accent2;
-    border-radius: 10px;
+    border-radius: 0;
     margin: 2px;
     padding: 3px 7px;
     transition: background 160ms ease, color 160ms ease;
@@ -133,7 +133,7 @@ blankwindow {
     background: rgba(242, 200, 121, 0.10);
     color: @accent;
     border: 1px solid rgba(242, 200, 121, 0.18);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 5px 11px;
     margin: 4px 2px;
     transition: background 160ms ease, border-color 160ms ease;
@@ -168,7 +168,7 @@ blankwindow {
     background: linear-gradient(135deg, rgba(242, 200, 121, 0.22), rgba(224, 112, 95, 0.16));
     color: @accent;
     border: 1px solid rgba(242, 200, 121, 0.24);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 5px 11px;
     font-size: 12px;
     transition: background 160ms ease;
@@ -187,7 +187,7 @@ blankwindow {
 .widget-dnd > switch {
     background: @surface;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
+    border-radius: 0;
 }
 
 .widget-dnd > switch:checked {
@@ -197,13 +197,13 @@ blankwindow {
 
 .widget-dnd > switch slider {
     background: #ffffff;
-    border-radius: 999px;
+    border-radius: 0;
 }
 
 .widget-mpris {
     background: rgba(127, 209, 200, 0.08);
     border: 1px solid rgba(127, 209, 200, 0.16);
-    border-radius: 16px;
+    border-radius: 0;
     padding: 10px;
     margin: 6px 0;
 }
