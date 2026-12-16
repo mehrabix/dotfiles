@@ -24,9 +24,8 @@ apply_uri() {
     [[ "$path" == "$bg" ]] && return 0
     [[ -f "$path" ]] || return 0
 
-    # Only act inside a Hyprland session.
-    hyprctl version >/dev/null 2>&1 || return 0
-
+    # wallpaper.sh discovers the live Hyprland instance itself (the service can
+    # start before Hyprland and carry stale environment).
     "$script" "$path" >/dev/null 2>&1
 }
 

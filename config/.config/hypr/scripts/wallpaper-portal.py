@@ -52,17 +52,48 @@ def uri_to_path(uri: str):
     return None
 
 
+def _hyprctl_ok(signature):
+    env = os.environ.copy()
+    env["HYPRLAND_INSTANCE_SIGNATURE"] = signature
+    try:
+        return subprocess.run(
+            ["hyprctl", "version"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            env=env,
+            timeout=2,
+        ).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def _ensure_hypr_env():
-    if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+    runtime = os.environ.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+
+    wd = os.environ.get("WAYLAND_DISPLAY")
+    if not wd or not os.path.exists(os.path.join(runtime, wd)):
+        try:
+            for name in sorted(os.listdir(runtime)):
+                if name.startswith("wayland-") and not name.endswith(".lock") and os.path.exists(os.path.join(runtime, name)):
+                    os.environ["WAYLAND_DISPLAY"] = name
+                    break
+        except OSError:
+            pass
+
+    sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE")
+    if sig and _hyprctl_ok(sig):
         return
-    runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+
     hypr = os.path.join(runtime, "hypr")
     try:
-        dirs = [d for d in os.listdir(hypr) if os.path.isdir(os.path.join(hypr, d))]
+        dirs = sorted(d for d in os.listdir(hypr) if os.path.isdir(os.path.join(hypr, d)))
     except OSError:
         return
-    if len(dirs) == 1:
-        os.environ["HYPRLAND_INSTANCE_SIGNATURE"] = dirs[0]
+    for d in dirs:
+        if _hyprctl_ok(d):
+            os.environ["HYPRLAND_INSTANCE_SIGNATURE"] = d
+            return
 
 
 def on_method_call(conn, sender, path, iface_name, method, params, invocation):

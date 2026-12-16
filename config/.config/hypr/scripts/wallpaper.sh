@@ -69,10 +69,41 @@ if [[ "$(readlink -f -- "$img")" != "$(readlink -f -- "$bg")" ]]; then
     cp -f -- "$img" "$bg"
 fi
 
+ensure_hypr_env() {
+    # Portal/D-Bus/systemd services can outlive a Hyprland restart and carry a
+    # stale HYPRLAND_INSTANCE_SIGNATURE (or no WAYLAND_DISPLAY at all). Discover
+    # the live instance instead of trusting the inherited environment.
+    export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+    if [[ -z "${WAYLAND_DISPLAY:-}" || ! -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]]; then
+        local sock
+        for sock in "$XDG_RUNTIME_DIR"/wayland-*; do
+            [[ -S "$sock" ]] || continue
+            export WAYLAND_DISPLAY="$(basename -- "$sock")"
+            break
+        done
+    fi
+
+    if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && hyprctl version >/dev/null 2>&1; then
+        return 0
+    fi
+
+    local dir sig
+    for dir in "$XDG_RUNTIME_DIR"/hypr/*; do
+        [[ -d "$dir" ]] || continue
+        sig="$(basename -- "$dir")"
+        if HYPRLAND_INSTANCE_SIGNATURE="$sig" hyprctl version >/dev/null 2>&1; then
+            export HYPRLAND_INSTANCE_SIGNATURE="$sig"
+            return 0
+        fi
+    done
+    return 1
+}
+
 apply_wallpaper() {
     # Only touch Hyprland/hyprpaper when a Hyprland session is actually running
     # (this script can also be triggered from GNOME via the dconf watcher/portal).
-    hyprctl version >/dev/null 2>&1 || return 0
+    ensure_hypr_env || return 0
 
     # Try the IPC first (works on older hyprpaper); ignore failure.
     hyprctl hyprpaper wallpaper ",$bg" >/dev/null 2>&1 || true
