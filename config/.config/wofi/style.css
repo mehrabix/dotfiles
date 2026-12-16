@@ -14,20 +14,20 @@
 
 window {
     background: transparent;
-    border-radius: 20px;
+    border-radius: 0;
 }
 
 #outer-box {
     background: @bg;
     border: 1px solid @border;
-    border-radius: 20px;
+    border-radius: 0;
     padding: 16px;
 }
 
 #input {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(242, 200, 121, 0.22);
-    border-radius: 14px;
+    border-radius: 0;
     padding: 12px 16px;
     color: @text;
     margin-bottom: 12px;
@@ -47,7 +47,7 @@ window {
 
 #entry {
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 0;
     color: @text;
     background: transparent;
     transition: background 160ms ease, color 160ms ease;

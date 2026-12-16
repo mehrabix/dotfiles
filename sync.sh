@@ -50,6 +50,7 @@ PATHS=(
   .config/starship.toml
   .config/starship/layouts
   .config/swaync
+  .config/swayosd
   .config/systemd/user/voxtype.service
   .config/systemd/user/wallpaper-watch.service
   .config/user-dirs.dirs

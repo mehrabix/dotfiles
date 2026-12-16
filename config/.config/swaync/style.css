@@ -32,7 +32,7 @@ blankwindow {
 .control-center {
     background: @bg;
     border: 1px solid @border;
-    border-radius: 20px;
+    border-radius: 0;
     padding: 14px;
 }
 
@@ -60,7 +60,7 @@ blankwindow {
 .notification-row .notification-background .notification {
     background: @bg;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
+    border-radius: 0;
     padding: 0;
     transition: background 180ms ease, border-color 180ms ease;
 }
@@ -72,7 +72,7 @@ blankwindow {
 
 .notification-row .notification-background .notification .notification-default-action {
     background: transparent;
-    border-radius: 16px;
+    border-radius: 0;
     padding: 10px 12px;
     margin: 0;
 }
@@ -120,7 +120,7 @@ blankwindow {
 .close-button {
     background: rgba(224, 112, 95, 0.14);
     color: @accent2;
-    border-radius: 10px;
+    border-radius: 0;
     margin: 2px;
     padding: 2px 6px;
 }
@@ -134,7 +134,7 @@ blankwindow {
     background: rgba(242, 200, 121, 0.10);
     color: @accent;
     border: 1px solid rgba(242, 200, 121, 0.16);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 4px 10px;
     margin: 4px 2px;
 }
@@ -167,7 +167,7 @@ blankwindow {
     background: linear-gradient(135deg, rgba(242, 200, 121, 0.22), rgba(224, 112, 95, 0.16));
     color: @accent;
     border: 1px solid rgba(242, 200, 121, 0.22);
-    border-radius: 10px;
+    border-radius: 0;
     padding: 4px 10px;
     font-size: 12px;
 }
@@ -184,7 +184,7 @@ blankwindow {
 
 .widget-dnd > switch {
     background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
+    border-radius: 0;
 }
 
 .widget-dnd > switch:checked {
@@ -193,13 +193,13 @@ blankwindow {
 
 .widget-dnd > switch slider {
     background: #ffffff;
-    border-radius: 10px;
+    border-radius: 0;
 }
 
 .widget-mpris {
     background: rgba(127, 209, 200, 0.08);
     border: 1px solid rgba(127, 209, 200, 0.14);
-    border-radius: 16px;
+    border-radius: 0;
     padding: 8px;
     margin: 6px 0;
 }
