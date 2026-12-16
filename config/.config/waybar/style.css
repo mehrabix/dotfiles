@@ -13,7 +13,7 @@ window#waybar {
     background: rgba(10, 14, 20, 0.58);
     color: #e6edf3;
     border: 1px solid rgba(242, 200, 121, 0.18);
-    border-radius: 18px;
+    border-radius: 0;
     padding: 0 8px;
     transition: background 300ms ease, border-color 300ms ease;
 }
@@ -39,7 +39,7 @@ window#waybar:hover {
 #tray,
 #custom-power {
     background: transparent;
-    border-radius: 12px;
+    border-radius: 0;
     padding: 0 10px;
     margin: 5px 2px;
     transition: background 220ms ease, color 220ms ease;
@@ -54,7 +54,7 @@ window#waybar:hover {
     /* right padding nudges the glyph left by 2px so it sits dead-centre */
     padding: 0 4px 0 0;
     margin: 5px 3px 5px 10px;
-    border-radius: 999px;
+    border-radius: 0;
     background: linear-gradient(135deg, rgba(242, 200, 121, 0.16), rgba(224, 112, 95, 0.10));
     border: 1px solid rgba(242, 200, 121, 0.22);
 }
@@ -66,7 +66,7 @@ window#waybar:hover {
 /* Workspaces */
 #workspaces {
     background: rgba(255, 255, 255, 0.035);
-    border-radius: 14px;
+    border-radius: 0;
     padding: 3px 6px;
 }
 
@@ -75,7 +75,7 @@ window#waybar:hover {
     padding: 0 8px;
     margin: 2px;
     border: none;
-    border-radius: 10px;
+    border-radius: 0;
     color: #8b98a8;
     background: transparent;
     transition: all 220ms ease;
@@ -189,7 +189,7 @@ window#waybar:hover {
     min-height: 30px;
     padding: 0;
     margin: 5px 3px;
-    border-radius: 999px;
+    border-radius: 0;
 }
 
 #clock {
@@ -254,7 +254,7 @@ window#waybar:hover {
     /* right padding nudges the glyph left by 2px so it sits dead-centre */
     padding: 0 4px 0 0;
     margin: 5px 10px 5px 3px;
-    border-radius: 999px;
+    border-radius: 0;
     background: rgba(224, 112, 95, 0.10);
     border: 1px solid rgba(224, 112, 95, 0.18);
 }
@@ -268,7 +268,7 @@ window#waybar:hover {
 tooltip {
     background: rgba(10, 14, 20, 0.94);
     border: 1px solid rgba(242, 200, 121, 0.25);
-    border-radius: 12px;
+    border-radius: 0;
 }
 
 tooltip label {
