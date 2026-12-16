@@ -64,7 +64,7 @@
     "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
     "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
     "tooltip-format-disconnected": "Disconnected",
-    "on-click": "gnome-control-center wifi"
+    "on-click": "/home/ahmad/.config/hypr/scripts/network-menu.sh"
   },
 
   "bluetooth": {
