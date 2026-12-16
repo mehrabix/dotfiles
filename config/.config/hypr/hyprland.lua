@@ -60,8 +60,8 @@ end)
 -- ─────────────────────────────────────────────────────────────────────────────
 hl.config({
     general = {
-        gaps_in     = 6,
-        gaps_out    = 16,
+        gaps_in     = 0,
+        gaps_out    = 0,
         border_size = 2,
 
         col = {
@@ -75,10 +75,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 18,
-        -- 2.0 = a true circular arc (GNOME-like). Higher values (3-5) give a
-        -- "squircle" that reads as "not quite round".
-        rounding_power = 2.0,
+        rounding = 0,
 
         active_opacity   = 1.0,
         inactive_opacity = 0.96,
