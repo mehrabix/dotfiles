@@ -21,7 +21,7 @@
   "hyprland/workspaces": {
     "format": "{id}",
     "on-click": "activate",
-    "persistent-workspaces": { "*": 5 },
+    "persistent-workspaces": { "*": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
     "sort-by-number": true,
     "active-only": false,
     "all-outputs": true
@@ -29,7 +29,7 @@
 
   "hyprland/window": {
     "format": "{title}",
-    "max-length": 56,
+    "max-length": 36,
     "separate-outputs": false,
     "rewrite": {
       "kitty": "Terminal",
@@ -42,7 +42,7 @@
     "format": "󰎆 {title}",
     "format-paused": "󰏤 {title}",
     "format-stopped": "",
-    "max-length": 44,
+    "max-length": 34,
     "tooltip-format": "{player} — {title}\n{artist}\n{album}",
     "on-click": "playerctl play-pause",
     "on-click-middle": "playerctl previous",
@@ -88,6 +88,7 @@
   "custom/notifications": {
     "exec": "/home/ahmad/.config/hypr/scripts/notif-count.sh",
     "format": "{}",
+    "return-type": "json",
     "interval": 3,
     "tooltip": false,
     "on-click": "swaync-client -t -sw"

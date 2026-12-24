@@ -59,6 +59,33 @@ window#waybar:hover {
     transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
+/* Keep dynamic modules on a stable width so status changes never make the
+   bar contents jump left/right (center widget is positioned between the
+   left and right module groups). */
+#window {
+    min-width: 300px;
+}
+
+#pulseaudio {
+    min-width: 56px;
+}
+
+#network {
+    min-width: 70px;
+}
+
+#battery {
+    min-width: 56px;
+}
+
+#clock {
+    min-width: 62px;
+}
+
+#tray {
+    min-width: 44px;
+}
+
 /* Launcher */
 #custom-launcher {
     color: @accent;
@@ -94,7 +121,7 @@ window#waybar:hover {
     border-radius: 0;
     color: @muted;
     background: transparent;
-    transition: all 200ms ease;
+    transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 #workspaces button:hover {
@@ -103,7 +130,8 @@ window#waybar:hover {
 }
 
 #workspaces button.active {
-    min-width: 36px;
+    min-width: 28px;
+    padding: 0 9px;
     color: @ink;
     font-weight: 700;
     background: linear-gradient(135deg, @accent, @accent2);
@@ -134,6 +162,7 @@ window#waybar:hover {
     border-radius: 0;
     padding: 0 14px;
     margin: 5px 3px;
+    min-width: 300px;
 }
 
 #mpris.paused {
@@ -209,7 +238,7 @@ window#waybar:hover {
 /* Notifications */
 #custom-notifications {
     color: @accent;
-    min-width: 32px;
+    min-width: 40px;
     min-height: 30px;
     padding: 0;
     margin: 5px 3px;
@@ -218,9 +247,20 @@ window#waybar:hover {
     border: 1px solid rgba(242, 200, 121, 0.16);
 }
 
+#custom-notifications.none {
+    color: @muted;
+    background: @surface;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
 #custom-notifications:hover {
     background: rgba(242, 200, 121, 0.20);
     border-color: rgba(242, 200, 121, 0.30);
+}
+
+#custom-notifications.none:hover {
+    background: @surface_hi;
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Clock */
